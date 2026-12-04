@@ -1,0 +1,21 @@
+{%- comment -%}
+  One NY Strip: a dated row of puzzle screenshots in comic panels, with an optional punchline.
+  include.strip = an entry from _data/nystrip.yml; include.compact = smaller panels (front page).
+{%- endcomment -%}
+{%- assign s = include.strip -%}
+<article class="strip{% if include.compact %} strip--compact{% endif %}">
+  <p class="mono strip-date"><time datetime="{{ s.date | date: '%Y-%m-%d' }}">{{ s.date | date: "%A, %B %-d, %Y" }}</time></p>
+  <div class="strip-panels">
+  {%- for p in s.panels %}
+    {%- assign p_src = p.file | prepend: '/assets/nystrip/' | relative_url -%}
+    {%- capture p_alt %}{% if p.alt %}{{ p.alt }}{% else %}{{ p.game }} results screen{% if p.label %}, {{ p.label }}{% endif %}.{% endif %}{% endcapture %}
+    <figure class="panel">
+      <figcaption class="panel-label">{{ p.game }}{% if p.label %} · {{ p.label }}{% endif %}</figcaption>
+      <a href="{{ p_src }}"><img src="{{ p_src }}" alt="{{ p_alt | strip | escape }}" loading="lazy"></a>
+    </figure>
+  {%- endfor %}
+  </div>
+  {%- if s.caption %}
+  <p class="strip-caption">{{ s.caption }}</p>
+  {%- endif %}
+</article>

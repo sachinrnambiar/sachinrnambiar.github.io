@@ -8,5 +8,7 @@
   path: /arts/
 - name: Sports
   path: /sports/
+- name: NY Strip
+  path: /nystrip/
 - name: Photo Desk
   path: /photos/

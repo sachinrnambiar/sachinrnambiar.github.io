@@ -75,6 +75,16 @@ in `_drafts`, so it is also a safe place to keep unfinished pieces.
    data before uploading if you don't want it public (on a Mac, Preview → Tools → Show Inspector → GPS →
    Remove Location Info; on iPhone, tap *Options* in the share sheet and turn off *Location*).
 
+## 4b. NY Strip (puzzle screenshots)
+
+Each strip is one update: the day's puzzle screenshots, shown left to right as comic panels,
+with an optional one-line caption underneath. The newest strip also appears on the front page.
+
+1. Upload the screenshots to `assets/nystrip/` (name them by date, e.g. `2026-12-04-wordle.png`).
+2. Add a strip at the **top** of `_data/nystrip.yml` (instructions are at the top of that file;
+   delete the `[]` line when you add the first one). Up to four panels reads best.
+3. Post strips after the puzzle day has passed, so the answers aren't spoiled.
+
 ## 5. Site-wide settings
 
 `_config.yml` holds the name, tagline, byline, dateline and web address. `_data/sections.yml` and

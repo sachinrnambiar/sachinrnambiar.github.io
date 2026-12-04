@@ -1,0 +1,20 @@
+---
+layout: default
+title: NY Strip
+description: The editor's daily puzzles (Wordle, Connections, Krillion and others), one strip at a time.
+permalink: /nystrip/
+---
+<header class="section-head">
+  <p class="kicker">Section</p>
+  <h1 class="hed hed--section">NY Strip</h1>
+  <p class="dek">The editor's daily puzzles, served one strip at a time. Select any panel to see it full size.</p>
+</header>
+{%- if site.data.nystrip and site.data.nystrip.size > 0 %}
+<div class="strip-river">
+{%- for s in site.data.nystrip %}
+  {% include strip.html strip=s %}
+{%- endfor %}
+</div>
+{%- else %}
+<p class="empty river-empty">No strips yet.</p>
+{%- endif %}

@@ -1,0 +1,22 @@
+# ------------------------------------------------------------
+# NY Strip — your puzzle screenshots, one strip per update, NEWEST FIRST.
+#
+# 1. Put the screenshots in the folder  assets/nystrip/
+#    (crop off the phone's status bar if you like; or send them to Claude).
+# 2. Copy the example strip below, remove the leading "# ", fill it in.
+# 3. When you add your first strip, DELETE the "[]" line at the bottom.
+#
+# - date: 2026-12-04                       # the day of the puzzles
+#   caption: Went in on CRANE. Regretted it.   # optional punchline under the strip
+#   panels:                                # 1 to 4 screenshots, left to right
+#     - file: 2026-12-04-wordle.png        # file name inside assets/nystrip/
+#       game: Wordle
+#       label: "#1,632 · 3/6"              # optional: puzzle number, score
+#     - file: 2026-12-04-connections.png
+#       game: Connections
+#       label: "#870 · no mistakes"
+#     - file: 2026-12-04-krillion.png
+#       game: Krillion
+#       alt: Krillion results screen.      # optional description for screen readers
+# ------------------------------------------------------------
+[]

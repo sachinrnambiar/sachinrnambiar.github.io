@@ -73,6 +73,7 @@ masthead: full
         <li><a href="{{ '/opinion/' | relative_url }}"><b>Opinion</b></a> — signed columns</li>
         <li><a href="{{ '/arts/' | relative_url }}"><b>Arts &amp; Letters</b></a> — music and culture</li>
         <li><a href="{{ '/sports/' | relative_url }}"><b>Sports</b></a> — reports and notes</li>
+        <li><a href="{{ '/nystrip/' | relative_url }}"><b>NY Strip</b></a> — the daily puzzles</li>
         <li><a href="{{ '/photos/' | relative_url }}"><b>Photo Desk</b></a> — the photographs</li>
       </ul>
     </div>
@@ -85,6 +86,19 @@ masthead: full
   {% include brief.html section="culture" exclude=lead.url %}
   {% include brief.html section="sports" exclude=lead.url %}
 </div>
+
+{%- assign latest_strip = site.data.nystrip | first %}
+<section class="desk" aria-labelledby="strip-title">
+  <div class="desk-head">
+    <h2 class="hed hed--desk" id="strip-title">NY Strip</h2>
+    <a class="mono" href="{{ '/nystrip/' | relative_url }}">All strips →</a>
+  </div>
+  {%- if latest_strip %}
+  {% include strip.html strip=latest_strip compact=true %}
+  {%- else %}
+  <p class="empty">No strips yet.</p>
+  {%- endif %}
+</section>
 
 <section class="desk" aria-labelledby="desk-title">
   <div class="desk-head">
