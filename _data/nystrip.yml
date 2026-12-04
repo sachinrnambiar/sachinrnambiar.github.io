@@ -29,3 +29,11 @@
       label: "Day #140"
       wide: true
       alt: "Krillion Day 140 results: Sreeleathers 85, Nepal 60, OLX 60, Regiment 30, Lucknow Super Giants 85, Iron Lady 85, Worm 10."
+
+- date: 2026-12-03
+  caption: Two mistakes, both one away. Purple went last, as purple does.
+  panels:
+    - file: 2026-12-03-connections.png
+      game: Connections
+      label: "#1271 · 2 mistakes"
+      alt: "Connections puzzle 1271 result grid, six guesses: guess 1 one away, guess 2 solved yellow, guess 3 solved green, guess 4 one away, guess 5 solved blue, guess 6 solved purple. Four of four groups found with two mistakes."
