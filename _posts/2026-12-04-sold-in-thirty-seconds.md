@@ -1,7 +1,7 @@
 ---
-title: "Sold in Thirty Seconds: The Fish Auction as Reel"
+title: "Hook and Reel: Tamil Nadu's Fish Auctions Go Viral"
 section: culture
-dek: Short videos of fish auctions from a small Palk Bay town are all over Instagram, and they make more sense than you'd think.
+dek: Sold in thirty seconds. Short videos of fish auctions from a small Palk Bay town are all over Instagram, and they make more sense than you'd think.
 ---
 
 A fish lies on the ground. Voices start shouting numbers, the numbers go up, someone wins, and it's over. You didn't mean to watch it, and now you're on your fourth.
