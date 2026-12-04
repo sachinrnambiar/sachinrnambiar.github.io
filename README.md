@@ -77,8 +77,9 @@ in `_drafts`, so it is also a safe place to keep unfinished pieces.
 
 ## 4b. NY Strip (puzzle screenshots)
 
-Each strip is one update: the day's puzzle screenshots, shown left to right as comic panels,
-with an optional one-line caption underneath. The newest strip also appears on the front page.
+Each strip is one update: the day's puzzle panels with an optional one-line caption. The NY Strip page
+shows every panel in a Cover Flow-style carousel (newest first); the newest strip also appears on the front page.
+For a consistent look, keep panels the same shape: 1000 × 1250 px (4:5 portrait).
 
 1. Upload the screenshots to `assets/nystrip/` (name them by date, e.g. `2026-12-04-wordle.png`).
 2. Add a strip at the **top** of `_data/nystrip.yml` (instructions are at the top of that file;

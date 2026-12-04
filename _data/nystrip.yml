@@ -18,7 +18,6 @@
 #     - file: 2026-12-04-krillion.png
 #       game: Krillion
 #       alt: Krillion results screen.      # optional description for screen readers
-#       wide: true                         # optional: double-width panel for wide screenshots
 # ------------------------------------------------------------
 
 - date: 2026-12-04
@@ -27,7 +26,6 @@
     - file: 2026-12-04-krillion.png
       game: Krillion
       label: "Day #140"
-      wide: true
       alt: "Krillion Day 140 results, seven prompts and answers with scores: shoe brand, Sreeleathers, 85; country bordering exactly …, Nepal, 60; website or app for listing something, OLX, 60; military term for a group of soldiers, Regiment, 30; sports team with blue in its logo, Lucknow Super Giants, 85; superhero with no superpowers, Iron Lady, 85; animal without legs, Worm, 10. Total 415."
 
 - date: 2026-12-03

@@ -7,14 +7,47 @@ permalink: /nystrip/
 <header class="section-head">
   <p class="kicker">Section</p>
   <h1 class="hed hed--section">NY Strip</h1>
-  <p class="dek">The editor's daily puzzles, served one strip at a time. Select any panel to see it full size.</p>
+  <p class="dek">The editor's daily puzzles, served one strip at a time.</p>
 </header>
-{%- if site.data.nystrip and site.data.nystrip.size > 0 %}
-<div class="strip-river">
-{%- for s in site.data.nystrip %}
-  {% include strip.html strip=s %}
-{%- endfor %}
-</div>
+
+{%- assign strips = site.data.nystrip %}
+{%- if strips and strips.size > 0 %}
+<section class="flow" data-coverflow aria-roledescription="carousel" aria-label="NY Strip panels, newest first">
+  <div class="flow-stage" tabindex="0" aria-label="Use the left and right arrow keys to browse">
+  {%- for s in strips -%}
+    {%- for p in s.panels -%}
+      {%- assign p_src = p.file | prepend: '/assets/nystrip/' | relative_url -%}
+      {%- capture p_alt %}{% if p.alt %}{{ p.alt }}{% else %}{{ p.game }} results{% if p.label %}, {{ p.label }}{% endif %}.{% endif %}{% endcapture %}
+    <figure class="flow-card" aria-roledescription="slide">
+      <a href="{{ p_src }}"><img src="{{ p_src }}" alt="{{ p_alt | strip | escape }}" loading="lazy" width="1000" height="1250"></a>
+      <figcaption>
+        <span class="fc-date mono">{{ s.date | date: "%A, %B %-d, %Y" }}</span>
+        <span class="fc-label">{{ p.game }}{% if p.label %} · {{ p.label }}{% endif %}</span>
+        {%- if s.caption %}<span class="fc-caption">{{ s.caption }}</span>{% endif %}
+      </figcaption>
+    </figure>
+    {%- endfor -%}
+  {%- endfor %}
+  </div>
+
+  <div class="flow-controls">
+    <button type="button" class="flow-btn flow-prev" aria-label="Previous panel">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <p class="mono flow-count" aria-live="polite"></p>
+    <button type="button" class="flow-btn flow-next" aria-label="Next panel">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </div>
+
+  <div class="flow-info">
+    <p class="mono flow-date"></p>
+    <p class="flow-label"></p>
+    <p class="strip-caption flow-caption"></p>
+    <p class="mono"><a class="flow-open" href="#">Open full size →</a></p>
+  </div>
+</section>
+<script src="{{ '/assets/js/coverflow.js' | relative_url }}" defer></script>
 {%- else %}
 <p class="empty river-empty">No strips yet.</p>
 {%- endif %}
