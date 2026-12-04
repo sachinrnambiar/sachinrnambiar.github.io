@@ -8,6 +8,11 @@ A fish lies on the ground. Voices start shouting numbers, the numbers go up, som
 
 If your feed has gone this way lately, you've probably come across Thondi Meenavan (தொண்டி மீனவன், "the Thondi fisherman"). The page films auctions at Thondi, a fish landing centre in Ramanathapuram district on the Palk Bay coast, where the boats go out year-round.[^cmfri] This isn't a niche corner of the internet either: some of the page's reels have passed 20 million views. Seer fish, snapper, crates of crabs still trying to walk off: they come in, get auctioned and are gone, sometimes at prices that make you look twice.
 
+<figure class="fig-portrait">
+  <img src="{{ '/assets/photos/thondi-crab-auction.jpg' | relative_url }}" alt="A seller under a tin-roofed shed points and calls out bids over a pile of live blue crabs on a tarpaulin, while other men look on and a clerk writes at a table behind him.">
+  <figcaption class="cap">A seller at Thondi auctions a batch of fresh crabs. Source: <a href="https://www.instagram.com/thondi_meenavan__/">@thondi_meenavan__</a> on Instagram.</figcaption>
+</figure>
+
 It makes sense why this seemingly random content appeals to the viewer. An auction is a complete story that happens to be thirty seconds long. There's a reveal (the catch), rising tension (the bids) and a payoff (the price), with no script and no editing. Then there's the price that makes for a good game -  guess what a particular fish *should* cost before the bidding stops. The clip that ends on an unlikely number gets people commenting. The comments section makes up half the fun, almost... most of which are running jokes about how fast everything goes. One goes something like *"Market opens at 8, sells out at 8:02."*
 
 ## Not entirely new
