@@ -188,7 +188,8 @@ img { display: block; max-width: 100%; height: auto; }
 .strip--compact .strip-caption { font-size: 16px; }
 
 /* ---------- NY Strip carousel (Cover Flow style) ---------- */
-.flow { --card: clamp(200px, 32vw, 380px); margin-top: 8px; border-top: 1px solid var(--ink); padding-top: 28px; }
+/* Panel width: up to 320px, but never so tall that the panel and its caption overflow the window. */
+.flow { --card: max(180px, min(30vw, 320px, calc((100vh - 300px) / 1.25))); margin-top: 8px; border-top: 1px solid var(--ink); padding-top: 24px; }
 /* Fallback (no JavaScript): a horizontal scrolling row with captions under each panel */
 .flow-stage { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
 .flow-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
@@ -198,25 +199,26 @@ img { display: block; max-width: 100%; height: auto; }
 .flow-card figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .fc-label { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
 .fc-caption { font-style: italic; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
-.flow-controls, .flow-info { display: none; }
+.flow-btn, .flow-info { display: none; }
 /* Live: 3D flow */
-.flow--live .flow-stage { display: block; position: relative; overflow: hidden; height: calc(var(--card) * 1.25 + var(--card) * .35); perspective: 1200px; padding: 0; scroll-snap-type: none; touch-action: pan-y; user-select: none; }
+.flow-viewport { position: relative; }
+.flow--live .flow-stage { display: block; position: relative; overflow: hidden; height: calc(var(--card) * 1.25 + var(--card) * .16); perspective: 1200px; padding: 0; scroll-snap-type: none; touch-action: pan-y; user-select: none; }
 .flow--live .flow-card { position: absolute; left: 50%; top: 0; width: var(--card); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; cursor: pointer; }
 .flow--live .flow-card.is-current { cursor: zoom-in; }
-.flow--live .flow-card img { -webkit-box-reflect: below 4px linear-gradient(to bottom, rgba(0,0,0,.16), transparent 30%); -webkit-user-drag: none; }
+.flow--live .flow-card img { -webkit-box-reflect: below 4px linear-gradient(to bottom, rgba(0,0,0,.16), transparent 14%); -webkit-user-drag: none; }
 .flow--live .flow-card figcaption { display: none; }
-.flow--live .flow-controls { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 4px; }
-.flow-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.flow--live .flow-btn { display: inline-flex; position: absolute; top: calc(var(--card) * .625); transform: translateY(-50%); z-index: 200; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.flow--live .flow-prev { left: 0; }
+.flow--live .flow-next { right: 0; }
 .flow-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
-.flow-btn:disabled { opacity: .3; cursor: default; }
+.flow-btn:disabled { opacity: .25; cursor: default; }
 .flow-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.flow-count { margin: 0; min-width: 64px; text-align: center; }
-.flow--live .flow-info { display: block; max-width: 620px; margin: 18px auto 0; text-align: center; }
+.flow--live .flow-info { display: block; max-width: 620px; margin: 6px auto 0; text-align: center; }
 .flow-info p { margin: 0 0 6px; }
-.flow-date { color: var(--ink); }
+.flow-meta { color: var(--ink); }
 .flow-label { font-family: var(--mono); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
-.flow-info .strip-caption { margin: 10px 0 12px; }
-@media (max-width: 640px) { .flow { --card: 58vw; } }
+.flow-info .strip-caption { margin: 8px 0 10px; }
+@media (max-width: 640px) { .flow { --card: 58vw; } .flow--live .flow-btn { width: 44px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .flow--live .flow-card { transition: none; } }
 
 /* ---------- Footer ---------- */

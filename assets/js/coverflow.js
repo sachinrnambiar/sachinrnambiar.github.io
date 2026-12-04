@@ -11,6 +11,7 @@
     var prev = el('.flow-prev'), next = el('.flow-next');
     var info = { date: el('.flow-date'), label: el('.flow-label'), caption: el('.flow-caption'), open: el('.flow-open'), count: el('.flow-count') };
     var current = 0;
+    cards.forEach(function (card) { var img = card.querySelector('img'); if (img) img.draggable = false; });
 
     function text(card, sel) { var n = card.querySelector(sel); return n ? n.textContent.trim() : ''; }
 
@@ -55,18 +56,36 @@
     });
     prev.addEventListener('click', function () { go(current - 1); });
     next.addEventListener('click', function () { go(current + 1); });
-    stage.addEventListener('keydown', function (e) {
+    // Arrow keys anywhere on the page (not while typing in a field).
+    document.addEventListener('keydown', function (e) {
+      var t = e.target, tag = t && t.tagName;
+      if (e.altKey || e.ctrlKey || e.metaKey || tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
     });
 
-    var startX = null;
-    stage.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+    // Trackpad: a two-finger sideways swipe moves one panel; vertical scrolling is left alone.
+    var wheelX = 0, wheelLock = false;
+    stage.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelX += e.deltaX;
+      if (Math.abs(wheelX) > 40) {
+        go(current + (wheelX > 0 ? 1 : -1));
+        wheelX = 0; wheelLock = true;
+        setTimeout(function () { wheelLock = false; }, 450);
+      }
+    }, { passive: false });
+
+    var startX = null, dragged = false;
+    stage.addEventListener('pointerdown', function (e) { startX = e.clientX; dragged = false; });
     stage.addEventListener('pointerup', function (e) {
       if (startX === null) return;
       var dx = e.clientX - startX; startX = null;
-      if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40) { dragged = true; go(current + (dx < 0 ? 1 : -1)); }
     });
+    stage.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
     stage.addEventListener('pointercancel', function () { startX = null; });
 
     window.addEventListener('resize', layout);

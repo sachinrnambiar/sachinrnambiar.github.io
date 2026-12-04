@@ -13,6 +13,7 @@ permalink: /nystrip/
 {%- assign strips = site.data.nystrip %}
 {%- if strips and strips.size > 0 %}
 <section class="flow" data-coverflow aria-roledescription="carousel" aria-label="NY Strip panels, newest first">
+  <div class="flow-viewport">
   <div class="flow-stage" tabindex="0" aria-label="Use the left and right arrow keys to browse">
   {%- for s in strips -%}
     {%- for p in s.panels -%}
@@ -30,18 +31,16 @@ permalink: /nystrip/
   {%- endfor %}
   </div>
 
-  <div class="flow-controls">
-    <button type="button" class="flow-btn flow-prev" aria-label="Previous panel">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    </button>
-    <p class="mono flow-count" aria-live="polite"></p>
-    <button type="button" class="flow-btn flow-next" aria-label="Next panel">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-    </button>
+  <button type="button" class="flow-btn flow-prev" aria-label="Previous panel">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+  <button type="button" class="flow-btn flow-next" aria-label="Next panel">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
   </div>
 
   <div class="flow-info">
-    <p class="mono flow-date"></p>
+    <p class="mono flow-meta"><span class="flow-date"></span> · <span class="flow-count" aria-live="polite"></span></p>
     <p class="flow-label"></p>
     <p class="strip-caption flow-caption"></p>
     <p class="mono"><a class="flow-open" href="#">Open full size →</a></p>
