@@ -1,0 +1,52 @@
+# ------------------------------------------------------------
+# Science & Review Notes — site settings
+# After editing this file, GitHub rebuilds the site automatically.
+# ------------------------------------------------------------
+
+title: Science & Review Notes
+monogram: S·R·N
+tagline: The interests and observations of its editor — Sachin Nambiar, Ph.D.
+description: The interests and observations of Sachin Nambiar — chemistry, politics, music, culture, sports and photographs.
+
+author:
+  name: Sachin Nambiar
+  byline: Sachin          # how your name appears in bylines and the footer
+
+dateline: Athens, Georgia     # front-page dateline
+dateline_short: Athens, Ga.   # article dateline (a post can override with `dateline:`)
+volume: I
+established: 2026
+
+url: https://sachinrnambiar.github.io
+baseurl: ""
+timezone: America/New_York
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # turns $$...$$ into \( \) / \[ \] for KaTeX to render
+  hard_wrap: false
+
+permalink: /:year/:month/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .jekyll-cache

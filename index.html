@@ -1,0 +1,104 @@
+---
+layout: default
+masthead: full
+---
+{%- comment -%}
+  FRONT PAGE — assembles itself from your posts and photos.
+  Lead story: the newest post with `lead: true`, otherwise the newest post.
+{%- endcomment -%}
+{%- assign leads = site.posts | where: "lead", true -%}
+{%- if leads.size > 0 -%}{%- assign lead = leads.first -%}{%- else -%}{%- assign lead = site.posts.first -%}{%- endif -%}
+
+{%- assign featured = site.data.photos | where: "featured", true | first -%}
+{%- unless featured -%}{%- assign featured = site.data.photos | first -%}{%- endunless -%}
+
+<div class="front-top">
+  <article class="lead">
+  {%- if lead %}
+    {% include kicker.html post=lead %}
+    <a class="hed-link" href="{{ lead.url | relative_url }}"><h2 class="hed hed--lead">{{ lead.title }}</h2></a>
+    {%- if lead.dek %}
+    <p class="dek">{{ lead.dek }}</p>
+    {%- endif %}
+    <p class="mono byline">By {{ site.author.byline }} · {{ lead.date | date: "%B %-d, %Y" }}</p>
+    {%- if lead.lead_image %}
+    <figure class="lead-figure">
+      <img src="{{ lead.lead_image | relative_url }}" alt="{{ lead.lead_alt | default: lead.lead_caption | default: lead.title | strip_html | escape }}">
+      {%- if lead.lead_caption %}
+      <figcaption class="cap">{{ lead.lead_caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endif %}
+    <div class="lead-columns">
+      <div class="dropcap">{{ lead.excerpt }}</div>
+      <p class="mono continue"><a href="{{ lead.url | relative_url }}">Continue reading →</a></p>
+    </div>
+  {%- else %}
+    <p class="kicker">Front Page</p>
+    <p class="empty">Nothing filed yet.</p>
+  {%- endif %}
+  </article>
+
+  <aside class="sidebar" aria-label="Opinion and features">
+    {%- assign op_pick = nil -%}
+    {%- assign op_pool = site.posts | where: "section", "opinion" -%}
+    {%- for p in op_pool -%}
+      {%- if p.url != lead.url -%}{%- assign op_pick = p -%}{%- break -%}{%- endif -%}
+    {%- endfor %}
+    <div class="sidebar-block">
+      <p class="kicker"><a href="{{ '/opinion/' | relative_url }}">Opinion</a></p>
+      {%- if op_pick %}
+      <a class="hed-link" href="{{ op_pick.url | relative_url }}"><h3 class="hed hed--side">{{ op_pick.title }}</h3></a>
+      {%- if op_pick.dek %}
+      <p class="dek dek--side">{{ op_pick.dek }}</p>
+      {%- endif %}
+      <p class="mono">By {{ site.author.byline }}</p>
+      {%- else %}
+      <p class="empty">No column yet.</p>
+      {%- endif %}
+    </div>
+
+    {%- if featured %}
+    <div class="sidebar-block">
+      <p class="kicker"><a href="{{ '/photos/' | relative_url }}">Photograph of the Week</a></p>
+      {% include photo.html photo=featured class="photo-fig--portrait" %}
+    </div>
+    {%- endif %}
+
+    <div class="sidebar-block">
+      <p class="kicker">Sections</p>
+      <ul class="sections-list">
+        <li><a href="{{ '/science/' | relative_url }}"><b>Science &amp; Laboratory</b></a> — spectroscopy, radicals, life at the bench</li>
+        <li><a href="{{ '/opinion/' | relative_url }}"><b>Opinion</b></a> — signed columns</li>
+        <li><a href="{{ '/arts/' | relative_url }}"><b>Arts &amp; Letters</b></a> — music and culture</li>
+        <li><a href="{{ '/sports/' | relative_url }}"><b>Sports</b></a> — reports and notes</li>
+        <li><a href="{{ '/photos/' | relative_url }}"><b>Photo Desk</b></a> — the photographs</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<div class="below-fold">
+  {% include brief.html section="music" exclude=lead.url %}
+  {% include brief.html section="culture" exclude=lead.url %}
+  {% include brief.html section="sports" exclude=lead.url %}
+</div>
+
+<section class="desk" aria-labelledby="desk-title">
+  <div class="desk-head">
+    <h2 class="hed hed--desk" id="desk-title">Photo Desk</h2>
+    <a class="mono" href="{{ '/photos/' | relative_url }}">All photographs →</a>
+  </div>
+  {%- assign shown = 0 %}
+  <div class="desk-grid">
+  {%- for ph in site.data.photos -%}
+    {%- if ph.file != featured.file and shown < 4 %}
+    {% include photo.html photo=ph %}
+    {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor %}
+  </div>
+  {%- if shown == 0 %}
+  <p class="empty">{% if featured %}More photographs soon.{% else %}No photographs yet.{% endif %}</p>
+  {%- endif %}
+</section>

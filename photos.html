@@ -1,0 +1,20 @@
+---
+layout: default
+title: Photo Desk
+description: Photographs by Sachin Nambiar.
+permalink: /photos/
+---
+<header class="section-head">
+  <p class="kicker">Section</p>
+  <h1 class="hed hed--section">Photo Desk</h1>
+  <p class="dek">Photographs by the editor. Select any image to see it full size.</p>
+</header>
+{%- if site.data.photos and site.data.photos.size > 0 %}
+<div class="photo-columns">
+{%- for ph in site.data.photos %}
+  {% include photo.html photo=ph %}
+{%- endfor %}
+</div>
+{%- else %}
+<p class="empty river-empty">No photographs yet.</p>
+{%- endif %}
