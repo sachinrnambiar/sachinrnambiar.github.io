@@ -6,6 +6,11 @@
   path: /science/
   blurb: spectroscopy, radicals, life at the bench
 
+- slug: politics
+  name: Politics
+  path: /politics/
+  blurb: elections, legislation, policy
+
 - slug: opinion
   name: Opinion
   path: /opinion/

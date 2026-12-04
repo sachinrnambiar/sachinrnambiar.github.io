@@ -69,6 +69,7 @@ masthead: full
       <p class="kicker">Sections</p>
       <ul class="sections-list">
         <li><a href="{{ '/science/' | relative_url }}"><b>Science &amp; Laboratory</b></a> — spectroscopy, radicals, life at the bench</li>
+        <li><a href="{{ '/politics/' | relative_url }}"><b>Politics</b></a> — elections, legislation, policy</li>
         <li><a href="{{ '/opinion/' | relative_url }}"><b>Opinion</b></a> — signed columns</li>
         <li><a href="{{ '/arts/' | relative_url }}"><b>Arts &amp; Letters</b></a> — music and culture</li>
         <li><a href="{{ '/sports/' | relative_url }}"><b>Sports</b></a> — reports and notes</li>
@@ -79,6 +80,7 @@ masthead: full
 </div>
 
 <div class="below-fold">
+  {% include brief.html section="politics" exclude=lead.url %}
   {% include brief.html section="music" exclude=lead.url %}
   {% include brief.html section="culture" exclude=lead.url %}
   {% include brief.html section="sports" exclude=lead.url %}

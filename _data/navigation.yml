@@ -1,5 +1,7 @@
 - name: Science & Laboratory
   path: /science/
+- name: Politics
+  path: /politics/
 - name: Opinion
   path: /opinion/
 - name: Arts & Letters

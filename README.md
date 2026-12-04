@@ -34,7 +34,7 @@ The block at the top of each file (between the `---` lines) describes the piece:
 | Field | Required | What it does |
 |---|---|---|
 | `title` | yes | Headline |
-| `section` | yes | One of `science`, `opinion`, `music`, `culture`, `sports` |
+| `section` | yes | One of `science`, `politics`, `opinion`, `music`, `culture`, `sports` |
 | `dek` | recommended | The one-line summary in italics under the headline |
 | `lead: true` | no | Makes this the front-page lead story (otherwise the newest piece leads) |
 | `lead_image` | no | e.g. `/assets/photos/figure-1.png` — a picture at the top of the article |
