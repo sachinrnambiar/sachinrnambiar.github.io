@@ -46,7 +46,7 @@ permalink: /nystrip/
     <p class="mono"><a class="flow-open" href="#">Open full size →</a></p>
   </div>
 </section>
-<script src="{{ '/assets/js/coverflow.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/coverflow.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 {%- else %}
 <p class="empty river-empty">No strips yet.</p>
 {%- endif %}
