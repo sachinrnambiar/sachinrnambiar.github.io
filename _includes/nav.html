@@ -1,0 +1,10 @@
+{%- assign current = page.url -%}
+{%- if page.section -%}
+  {%- assign cur_sec = site.data.sections | where: "slug", page.section | first -%}
+  {%- assign current = cur_sec.path -%}
+{%- endif -%}
+<nav class="nav mono" aria-label="Sections">
+{%- for item in site.data.navigation %}
+  <a href="{{ item.path | relative_url }}"{% if current == item.path %} aria-current="page"{% endif %}>{{ item.name }}</a>
+{%- endfor %}
+</nav>

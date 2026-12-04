@@ -1,0 +1,21 @@
+{%- comment -%}
+  A short front-page item: the newest post in `include.section`, skipping `include.exclude` (the lead story's URL).
+{%- endcomment -%}
+{%- assign b_sec = site.data.sections | where: "slug", include.section | first -%}
+{%- assign b_pick = nil -%}
+{%- assign b_pool = site.posts | where: "section", include.section -%}
+{%- for p in b_pool -%}
+  {%- if p.url != include.exclude -%}{%- assign b_pick = p -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+<section class="brief">
+  <p class="kicker"><a href="{{ b_sec.path | relative_url }}">{% if b_sec.group %}{{ b_sec.group }} · {% endif %}{{ b_sec.name }}</a></p>
+  {%- if b_pick %}
+  <a class="hed-link" href="{{ b_pick.url | relative_url }}"><h3 class="hed hed--brief">{{ b_pick.title }}</h3></a>
+  {%- if b_pick.score %}
+  <p class="mono score">{{ b_pick.score }}</p>
+  {%- endif %}
+  <p class="brief-dek">{% if b_pick.dek %}{{ b_pick.dek }}{% else %}{{ b_pick.excerpt | strip_html | truncatewords: 40 }}{% endif %}</p>
+  {%- else %}
+  <p class="empty">Nothing filed yet.</p>
+  {%- endif %}
+</section>

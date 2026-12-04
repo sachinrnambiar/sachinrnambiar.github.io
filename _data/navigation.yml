@@ -1,0 +1,10 @@
+- name: Science & Laboratory
+  path: /science/
+- name: Opinion
+  path: /opinion/
+- name: Arts & Letters
+  path: /arts/
+- name: Sports
+  path: /sports/
+- name: Photo Desk
+  path: /photos/

@@ -1,0 +1,2 @@
+{%- assign k_sec = site.data.sections | where: "slug", include.post.section | first -%}
+<p class="kicker">{% if k_sec %}<a href="{{ k_sec.path | relative_url }}">{% if k_sec.group %}{{ k_sec.group }} · {% endif %}{{ k_sec.name }}</a>{% endif %}</p>

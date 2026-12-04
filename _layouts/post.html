@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- assign sec = site.data.sections | where: "slug", page.section | first -%}
+{%- assign words = content | number_of_words -%}
+<article class="article">
+  <header class="article-head">
+    {% include kicker.html post=page %}
+    <h1 class="hed hed--article">{{ page.title }}</h1>
+    {%- if page.dek %}
+    <p class="dek dek--article">{{ page.dek }}</p>
+    {%- endif %}
+    <p class="mono byline-rule">
+      <span class="ink">By {{ site.author.byline }}</span>
+      <span>{{ page.dateline | default: site.dateline_short }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span>{{ words | divided_by: 230 | floor | plus: 1 }} min read</span>
+    </p>
+    {%- if page.score %}
+    <p class="mono score score--article">{{ page.score }}</p>
+    {%- endif %}
+  </header>
+
+  {%- if page.lead_image %}
+  <figure class="article-figure">
+    <img src="{{ page.lead_image | relative_url }}" alt="{{ page.lead_alt | default: page.lead_caption | default: page.title | strip_html | escape }}">
+    {%- if page.lead_caption %}
+    <figcaption class="cap">{{ page.lead_caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- endif %}
+
+  <div class="article-body">
+{{ content }}
+  </div>
+
+  <nav class="article-foot mono" aria-label="More">
+    <a href="{{ '/' | relative_url }}">← Front page</a>
+    {%- if sec %}
+    <a href="{{ sec.path | relative_url }}">More from {% if sec.group %}{{ sec.group }}{% else %}{{ sec.name }}{% endif %} →</a>
+    {%- endif %}
+  </nav>
+</article>
+
+{%- if content contains '\(' or content contains '\[' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+  onload="renderMathInElement(document.querySelector('.article-body'), {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], throwOnError: false});"></script>
+{%- endif %}

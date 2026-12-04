@@ -1,0 +1,17 @@
+# ------------------------------------------------------------
+# Photo Desk — your photographs, NEWEST FIRST.
+#
+# 1. Put the image file in the folder  assets/photos/
+#    (JPEG, about 2000 px on the long side is plenty).
+# 2. Copy the example entry below, remove the leading "# ",
+#    and fill it in.
+# 3. When you add your first photo, DELETE the "[]" line at the bottom.
+#
+# - file: oconee-river-fog.jpg      # file name inside assets/photos/
+#   caption: Morning fog over the river.
+#   place: Athens, Georgia           # optional
+#   date: 2026-11-14                 # optional (shown as "November 2026")
+#   alt: Fog lying low over a river at dawn, trees on the far bank.   # optional, for screen readers
+#   featured: true                   # optional: shown as "Photograph of the Week"
+# ------------------------------------------------------------
+[]

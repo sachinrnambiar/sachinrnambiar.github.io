@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="article">
+  <header class="article-head">
+    {%- if page.kicker %}
+    <p class="kicker">{{ page.kicker }}</p>
+    {%- endif %}
+    <h1 class="hed hed--article">{{ page.title }}</h1>
+  </header>
+  <div class="article-body">
+{{ content }}
+  </div>
+</article>

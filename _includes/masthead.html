@@ -1,0 +1,11 @@
+<div class="topline mono">
+  <span>Vol. {{ site.volume }} · No. {{ site.posts.size }}</span>
+  <span>{{ site.dateline }} · {{ site.time | date: "%A, %B %-d, %Y" }}</span>
+  <span>Est. {{ site.established }}</span>
+</div>
+<header class="masthead">
+  <p class="monogram mono">{{ site.monogram }}</p>
+  <h1 class="masthead-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+  <p class="tagline">{{ site.tagline }}</p>
+</header>
+{% include nav.html %}

@@ -1,0 +1,9 @@
+{%- assign ph = include.photo -%}
+{%- assign ph_src = ph.file | prepend: '/assets/photos/' | relative_url -%}
+<figure class="photo-fig{% if include.class %} {{ include.class }}{% endif %}">
+  <a href="{{ ph_src }}"><img src="{{ ph_src }}" alt="{{ ph.alt | default: ph.caption | escape }}" loading="lazy"></a>
+  <figcaption class="cap">
+    {%- if ph.caption %}{{ ph.caption }}{% endif -%}
+    {%- if ph.place or ph.date %} <span class="cap-meta">{% if ph.place %}{{ ph.place }}{% endif %}{% if ph.place and ph.date %}, {% endif %}{% if ph.date %}{{ ph.date | date: "%B %Y" }}{% endif %}.</span>{% endif -%}
+  </figcaption>
+</figure>

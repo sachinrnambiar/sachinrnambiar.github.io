@@ -1,0 +1,29 @@
+# The sections a post can belong to. Use the `slug` in a post's `section:` field.
+# `path` is the section's own page; `group` (optional) is printed before the name in kickers.
+
+- slug: science
+  name: Science & Laboratory
+  path: /science/
+  blurb: spectroscopy, radicals, life at the bench
+
+- slug: opinion
+  name: Opinion
+  path: /opinion/
+  blurb: signed columns
+
+- slug: music
+  name: Music
+  group: Arts & Letters
+  path: /arts/
+  blurb: listening notes and reviews
+
+- slug: culture
+  name: Culture
+  group: Arts & Letters
+  path: /arts/
+  blurb: books, film, ideas
+
+- slug: sports
+  name: Sports
+  path: /sports/
+  blurb: reports and notes

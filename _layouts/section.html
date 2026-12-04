@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<header class="section-head">
+  <p class="kicker">Section</p>
+  <h1 class="hed hed--section">{{ page.title }}</h1>
+  {%- if page.description %}
+  <p class="dek">{{ page.description }}</p>
+  {%- endif %}
+</header>
+
+{%- assign count = 0 %}
+<ol class="river">
+{%- for p in site.posts -%}
+  {%- if page.sections contains p.section -%}
+  {%- assign count = count | plus: 1 -%}
+  {%- assign r_sec = site.data.sections | where: "slug", p.section | first %}
+  <li class="river-item">
+    <p class="mono river-date"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time></p>
+    <div>
+      {%- if page.sections.size > 1 %}
+      <p class="kicker">{{ r_sec.name }}</p>
+      {%- endif %}
+      <a class="hed-link" href="{{ p.url | relative_url }}"><h2 class="hed hed--river">{{ p.title }}</h2></a>
+      <p class="brief-dek">{% if p.dek %}{{ p.dek }}{% else %}{{ p.excerpt | strip_html | truncatewords: 40 }}{% endif %}</p>
+    </div>
+  </li>
+  {%- endif -%}
+{%- endfor %}
+</ol>
+{%- if count == 0 %}
+<p class="empty river-empty">Nothing filed yet.</p>
+{%- endif %}
+
+{{ content }}
