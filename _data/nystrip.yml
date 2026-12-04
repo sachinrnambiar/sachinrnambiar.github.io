@@ -18,5 +18,14 @@
 #     - file: 2026-12-04-krillion.png
 #       game: Krillion
 #       alt: Krillion results screen.      # optional description for screen readers
+#       wide: true                         # optional: double-width panel for wide screenshots
 # ------------------------------------------------------------
-[]
+
+- date: 2026-12-04
+  caption: Name a shoe brand? Sreeleathers, for 85. Shoutout.
+  panels:
+    - file: 2026-12-04-krillion.jpg
+      game: Krillion
+      label: "Day #140"
+      wide: true
+      alt: "Krillion Day 140 results: Sreeleathers 85, Nepal 60, OLX 60, Regiment 30, Lucknow Super Giants 85, Iron Lady 85, Worm 10."

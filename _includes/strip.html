@@ -9,7 +9,7 @@
   {%- for p in s.panels %}
     {%- assign p_src = p.file | prepend: '/assets/nystrip/' | relative_url -%}
     {%- capture p_alt %}{% if p.alt %}{{ p.alt }}{% else %}{{ p.game }} results screen{% if p.label %}, {{ p.label }}{% endif %}.{% endif %}{% endcapture %}
-    <figure class="panel">
+    <figure class="panel{% if p.wide %} panel--wide{% endif %}">
       <figcaption class="panel-label">{{ p.game }}{% if p.label %} · {{ p.label }}{% endif %}</figcaption>
       <a href="{{ p_src }}"><img src="{{ p_src }}" alt="{{ p_alt | strip | escape }}" loading="lazy"></a>
     </figure>
