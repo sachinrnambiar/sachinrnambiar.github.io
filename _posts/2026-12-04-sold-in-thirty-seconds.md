@@ -8,23 +8,13 @@ A fish lies on the ground. Voices start shouting numbers, the numbers go up, som
 
 If your feed has gone this way lately, you've probably come across Thondi Meenavan (தொண்டி மீனவன், "the Thondi fisherman"). The page films auctions at Thondi, a fish landing centre in Ramanathapuram district on the Palk Bay coast, where the boats go out year-round.[^cmfri] This isn't a niche corner of the internet either: some of the page's reels have passed 20 million views. Seer fish, snapper, crates of crabs still trying to walk off: they come in, get auctioned and are gone, sometimes at prices that make you look twice.
 
-## Why it works
-
-An auction is a complete story that happens to be thirty seconds long. There's a reveal (the catch), rising tension (the bids) and a payoff (the price), with no script and no editing. Nobody is performing for the camera; they're working. In a feed full of staged content, that stands out.
-
-Then there's the price. Anyone who has bought fish at a counter, or grown up hearing relatives argue about what seer *should* cost, ends up guessing before the bidding stops. And a clip that ends on a number gets people commenting.
-
-## The comments section
-
-Half the fun is underneath the video. The comments are mostly running jokes about how fast everything goes. One goes something like *"Market opens at 8, sells out at 8:02."* Spend enough time there and you could believe the whole Palk Bay catch is spoken for before most people have had their coffee.
+It makes sense why this seemingly random content appeals to the viewer. An auction is a complete story that happens to be thirty seconds long. There's a reveal (the catch), rising tension (the bids) and a payoff (the price), with no script and no editing. Then there's the price that makes for a good game -  guess what a particular fish *should* cost before the bidding stops. The clip that ends on an unlikely number gets people commenting. The comments section makes up half the fun, almost... most of which are running jokes about how fast everything goes. One goes something like *"Market opens at 8, sells out at 8:02."*
 
 ## Not entirely new
 
-People have put fish auctions on camera before. Around 2019, sellers in Malaysia were auctioning fish on Facebook Live, with thousands of viewers actually bidding.[^star] Closer to home, Tamil fishermen-vloggers like Thoothukudi Meenavan built YouTube followings a few years ago with longer videos about life at sea.[^tnm] What's different here is how short it is. You get no context, just the bidding.
+People have put fish auctions on camera before. Around 2019, sellers in Malaysia were auctioning fish on Facebook Live, with thousands of viewers actually bidding.[^star] Closer to home, Tamil fishermen-vloggers like Thoothukudi Meenavan built YouTube followings a few years ago with longer videos about life at sea.[^tnm]
 
-That means a lot stays off camera: the night at sea, fuel costs, the spring fishing ban, and the small-boat fishers whose catch never makes it to a big auction.[^open] A reel squeezes a whole economy into the last half-minute of a sale.
-
-Still, it's a pretty good half-minute. Researchers have even started using social-media posts from fish markets as data on what's being caught and sold.[^mongabay] So the next time you lose ten minutes to Thondi crab auctions, you can tell yourself it was research.
+Evidently, a lot stays off camera: the night at sea, fuel costs, the spring fishing ban, and the small-boat fishers whose catch never makes it to a big auction.[^open] A reel squeezes a whole economy into the last half-minute of a sale. Still, it's a pretty good half-minute. Researchers have even started using social-media posts from fish markets as data on what's being caught and sold.[^mongabay] So the next time you lose ten minutes to Thondi crab auctions, you can tell yourself it was research.
 
 [^cmfri]: Central Marine Fisheries Research Institute, "[Major and minor fisheries harbours of India. 5. Fisheries harbours along the Palk Bay coast](https://krishi.icar.gov.in/ohs-2.3.1/index.php/record/view/119170)."
 
