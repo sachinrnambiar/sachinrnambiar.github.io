@@ -14,4 +14,9 @@
 #   alt: Fog lying low over a river at dawn, trees on the far bank.   # optional, for screen readers
 #   featured: true                   # optional: shown as "Photograph of the Week"
 # ------------------------------------------------------------
-[]
+
+- file: arc-wall.jpg
+  caption: ARC, as in Athens Running Company. For a few more weeks, also a web browser.
+  place: Athens, Georgia
+  alt: "A white wall painted with the letters ARC above a large multicolored winged-foot mural, with a brown drainpipe at left and a shop window at right."
+  featured: true
